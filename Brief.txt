@@ -1,0 +1,68 @@
+# Brief : one-page "wow" (desktop + mobile)
+
+## Mode de travail (prioritaire sur tout le reste)
+- Autonomie totale, AUCUNE pause : pas de validation intermédiaire, pas de question bloquante. Tu vas jusqu'au bout, le plus vite possible, avec un effet "ouf".
+- Si une décision est à prendre (direction artistique, charte, choix technique), tu la prends toi-même et tu avances.
+- Aucune zone vide, en attente ou "à compléter" dans le site. Pas de placeholder visible. Tu complètes au maximum avec ce que tu peux déduire de la présentation (contenu, ton, structure). Si une info manque vraiment, tu fais l'hypothèse la plus plausible et cohérente avec la présentation.
+- Le site doit être TERMINÉ, en ligne et fonctionnel. Les questions viennent après, pas avant.
+- À la fin, tu me donnes : l'URL de production, la confirmation qu'elle répond, et une liste de questions pour notre retour (infos manquantes, hypothèses faites, choix à valider, pistes d'amélioration).
+
+## Situation de départ
+- Dépôt Git : https://github.com/antoineboursier/yukai2 (branche de production : main)
+- Le dépôt vient d'être créé et est VIDE : aucune stack n'est en place. C'est à toi d'initialiser le projet et de choisir la stack la plus adaptée à un one-page 3D/animé (par exemple Vite + React + three.js / React Three Fiber, ou Next.js), avec `npm run build` fonctionnel.
+- Dossier de travail local : c:\wamp64\www\yukai2. Il contient ce brief et la présentation : `YUKAI #02 Démo Antoine Guillaume.pdf` (à la racine, pas dans un dossier `brief/`).
+- Pour lire le PDF, installe ou utilise tout outil nécessaire (poppler, bibliothèque Python, etc.).
+- Vercel : le déploiement doit se faire automatiquement depuis Git (push sur main). Si le projet Vercel n'est pas encore relié au dépôt, relie-le toi-même avec les outils Vercel disponibles. Sinon, utilise ce qui est en place.
+- Tu as mon accord pour : cloner/initialiser le dépôt dans ce dossier, installer les dépendances, committer et pousser sur main, déclencher les déploiements Vercel.
+
+## Contexte
+Site one-page vitrine, impressionnant sur desktop et mobile : 3D, animations, parallax, volumes 3D.
+Priorité : l'effet waou. L'aspect mobile passe après le waou : pour une V1, tu peux sacrifier un peu de perfection mobile si cela vaut le coup pour l'effet.
+Il doit être en ligne le plus vite possible via Vercel, déployé automatiquement depuis Git.
+
+Le contenu et la charte viennent de la présentation fournie (le PDF ci-dessus).
+Texte, couleurs, polices, logo et ton doivent refléter fidèlement cette présentation.
+Tu captes toi-même la charte et la direction artistique depuis la présentation : pas de validation de ma part.
+
+## Skills
+Charge les skills dont tu as besoin, sans ordre imposé. J'aimerais que tu utilises en priorité ceux qui ont fait leurs preuves :
+- superpowers:brainstorming (cadrage rapide, en interne, sans m'attendre)
+- ui-ux-pro-max:ui-ux-pro-max (système visuel : palette, typo, UX)
+- frontend-design:frontend-design (direction esthétique non générique)
+- impeccable (finition : animations, responsive, polish)
+
+## Exigences
+Desktop et mobile :
+- Hero plein écran avec un objet 3D animé (volume, lumière, réaction à la souris sur desktop, au gyroscope ou au toucher sur mobile). L'objet vient de la présentation ; sinon, tu en crées un cohérent avec la marque (forme générée en code ou modèle GLB).
+- Parallax multi-couches au scroll
+- Animations d'entrée des sections (reveal, texte découpé)
+- Une section par message clé de la présentation
+- Navigation simple, un CTA visible en permanence
+
+Mobile (utile mais secondaire face au waou) :
+- Mise en page verticale, cibles tactiles de 44 px minimum
+- Effets allégés si nécessaire (moins de polygones, pixel ratio plafonné vers 1.5), sans tuer l'effet waou
+- Fallback sans 3D (image statique) si WebGL est indisponible
+
+Accessibilité et performance (raisonnable, sans freiner le waou) :
+- Respecter prefers-reduced-motion (effets désactivés ou réduits)
+- Contrastes suffisants, attributs alt, HTML sémantique (header, main, section, footer)
+- Images et modèles 3D compressés, chargement différé sous le pli quand c'est simple à faire
+- Pas d'objectif Lighthouse imposé : on vise un site fluide et spectaculaire
+
+SEO : très basique (title, meta description, favicon, Open Graph simple). Rien de plus.
+
+## Étapes (à enchaîner sans s'arrêter)
+1. Lire la présentation et en extraire : sections, messages clés, couleurs, polices, logo, ton
+2. Définir seul la direction artistique et l'appliquer (pas de validation)
+3. Initialiser la stack, créer le hero 3D
+4. Sections, animations, parallax
+5. Responsive mobile + fallback
+6. Build, tests rapides desktop (1440 px) et mobile (375 px), push sur main, vérification de l'URL Vercel
+
+## Livraison
+- `npm run build` sans erreur avant chaque push
+- Commits petits et clairs
+- Pousser uniquement sur main, sauf demande contraire
+- Ne jamais committer de secrets (.env, tokens)
+- Me donner l'URL de production, confirmer qu'elle répond, et fournir la liste de questions pour le retour
