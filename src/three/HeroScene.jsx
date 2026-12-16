@@ -113,10 +113,10 @@ function Rig({ pointer, scrollRef, reduced, lite }) {
     const targetRY = pointer.current.x * 0.6 + p * 1.6;
     g.rotation.x += (targetRX - g.rotation.x) * k;
     g.rotation.y += (targetRY - g.rotation.y) * k;
-    const baseX = narrow ? 0 : viewport.width * 0.25;
+    const baseX = narrow ? 0 : viewport.width * 0.26;
     g.position.x += (baseX + (narrow ? 0 : p * viewport.width * 0.08) - g.position.x) * k;
     g.position.y += ((narrow ? viewport.height * 0.2 : 0) + p * 1.6 - g.position.y) * k;
-    const s = (narrow ? 0.62 : 0.92) * (1 - p * 0.35);
+    const s = (narrow ? 0.6 : 0.74) * (1 - p * 0.35);
     g.scale.setScalar(g.scale.x + (s - g.scale.x) * k);
 
     if (!reduced) {

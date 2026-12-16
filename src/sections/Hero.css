@@ -87,7 +87,7 @@
 
 .hero__shapes {
   position: absolute;
-  top: 7rem;
+  bottom: clamp(3rem, 8vh, 6rem);
   right: var(--gutter);
   width: clamp(64px, 7vw, 104px);
 }
@@ -180,7 +180,7 @@
     padding-top: 55svh;
   }
   .hero__shapes {
-    top: 5.5rem;
+    width: 52px;
   }
   .hero__fallback {
     place-items: start center;

@@ -17,6 +17,8 @@ function pinned(el) {
     const nEffort = el.querySelector('[data-count="effort"]');
     const nResult = el.querySelector('[data-count="result"]');
     const counters = { e: 0, r: 0 };
+    nEffort.textContent = '0 %';
+    nResult.textContent = '0 %';
 
     gsap.set([effort, result], { backgroundColor: '#d9d9e3' });
     gsap.set(rule, { scale: 0, backgroundColor: '#cb79f7' });
@@ -27,8 +29,7 @@ function pinned(el) {
       scrollTrigger: { trigger: el, start: 'top top', end: '+=260%', scrub: 0.8, pin: el.querySelector('.pareto__stage') },
     });
 
-    tl.from('.pareto__panel--a .pareto__title', { yPercent: 40, opacity: 0, duration: 0.4 }, 0)
-      .to(effort, { backgroundColor: '#cb79f7', stagger: { each: 0.06, from: 'start' }, duration: 0.2 }, 0.25)
+    tl      .to(effort, { backgroundColor: '#cb79f7', stagger: { each: 0.06, from: 'start' }, duration: 0.2 }, 0.25)
       .to(
         [...result].slice(0, 20),
         { backgroundColor: '#cb79f7', stagger: { each: 0.015, from: 'start' }, duration: 0.12 },
@@ -46,8 +47,8 @@ function pinned(el) {
       .from('.pareto__point', { x: 40, opacity: 0, stagger: 0.12, duration: 0.25 }, 0.4)
       .to({}, { duration: 0.35 })
       // La règle se déplace
-      .to('.pareto__panel--a', { autoAlpha: 0, y: -60, duration: 0.35 }, 1.25)
-      .to('.pareto__panel--b', { autoAlpha: 1, y: 0, duration: 0.35 }, 1.4)
+      .to('.pareto__panel--a', { autoAlpha: 0, y: -60, duration: 0.25 }, 1.25)
+      .to('.pareto__panel--b', { autoAlpha: 1, y: 0, duration: 0.3 }, 1.5)
       .to([...rule].slice(0, 20), { scale: 1, backgroundColor: '#181c23', stagger: { each: 0.018, from: 'random' }, duration: 0.15 }, 1.5)
       .to([...rule].slice(20), { scale: 1, stagger: 0.05, duration: 0.15 }, 1.85)
       .from('.pareto__rule-block', { y: 30, opacity: 0, stagger: 0.2, duration: 0.25 }, 1.65)
