@@ -61,13 +61,13 @@ export default function Hero() {
       <div ref={root} className="hero__inner wrap">
         <img className="hero__shapes" src="/img/shapes.webp" alt="" width="360" height="360" aria-hidden="true" />
         <div className="hero__copy">
-          <p className="hero__event">YUKAI #02</p>
           <h1 id="hero-title" className="hero__title">
             First step
             <br /> to AI build product
           </h1>
           <p className="hero__by">par Antoine et Guillaume</p>
           <div className="hero__meta">
+            <p className="hero__event">YUKAI #02</p>
             <a
               href="#vocabulaire"
               className="hero__scroll"

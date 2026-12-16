@@ -117,6 +117,19 @@ ul {
   list-style: none;
 }
 
+::selection {
+  background: var(--lilac);
+  color: var(--ink);
+}
+html {
+  scrollbar-color: var(--violet) var(--night);
+  accent-color: var(--violet);
+  caret-color: var(--violet);
+}
+a {
+  text-underline-offset: 0.2em;
+}
+
 :focus-visible {
   outline: 3px solid var(--violet);
   outline-offset: 3px;

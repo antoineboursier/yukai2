@@ -87,7 +87,7 @@
   font-weight: 700;
   font-size: var(--fs-3xl);
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   color: var(--violet);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

@@ -95,17 +95,15 @@
 .hero__event {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
   color: var(--lilac);
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.01em;
 }
 
 .hero__title {
   font-size: var(--fs-hero);
   font-weight: 600;
   line-height: 0.92;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   max-width: 11ch;
   text-shadow: 0 2px 40px rgba(25, 28, 33, 0.5);
 }
@@ -120,6 +118,10 @@
 
 .hero__meta {
   margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
 }
 .hero__scroll {
   display: inline-flex;

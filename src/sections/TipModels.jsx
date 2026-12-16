@@ -13,7 +13,7 @@ export default function TipModels() {
     });
     tl.fromTo('.models__frame', { clipPath: 'inset(22% 30% 22% 30% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none' }, 0)
       .fromTo('.models__frame img', { scale: 1.35 }, { scale: 1, ease: 'none' }, 0)
-      .fromTo('.models__title', { letterSpacing: '0.12em', opacity: 0.2 }, { letterSpacing: '-0.06em', opacity: 1, ease: 'none' }, 0);
+      .fromTo('.models__title', { letterSpacing: '0.12em', opacity: 0.2 }, { letterSpacing: '-0.04em', opacity: 1, ease: 'none' }, 0);
     gsap.fromTo(
       '.models__menu',
       { yPercent: 40 },

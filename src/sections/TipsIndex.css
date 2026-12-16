@@ -12,7 +12,7 @@
 .tips__title {
   font-size: clamp(4.5rem, 16vw, 15rem);
   line-height: 0.85;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
   font-weight: 600;
 }
 .tips__count {

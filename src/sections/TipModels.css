@@ -19,7 +19,7 @@
 .models__title {
   font-size: clamp(4rem, 13vw, 12rem);
   line-height: 0.85;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
   font-weight: 600;
 }
 

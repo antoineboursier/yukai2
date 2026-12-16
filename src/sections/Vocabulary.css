@@ -45,7 +45,7 @@
   font-weight: 700;
   font-size: var(--fs-3xl);
   line-height: 0.9;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   transition: color var(--dur) var(--ease-out), font-stretch var(--dur) var(--ease-out);
   font-stretch: 100%;
 }

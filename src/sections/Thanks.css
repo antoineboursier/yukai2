@@ -35,7 +35,7 @@
 .thanks__word {
   font-size: clamp(5rem, 22vw, 22rem);
   line-height: 0.85;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.04em;
   font-weight: 700;
   perspective: 600px;
 }

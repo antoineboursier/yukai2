@@ -25,13 +25,15 @@
 .uses__item {
   display: grid;
   gap: 0.2rem;
-  padding: 1rem 0 1rem 1.2rem;
-  border-left: 3px solid var(--grid);
-  transition: border-color var(--dur), background var(--dur);
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--grid);
+  transition: padding var(--dur) var(--ease-out);
+}
+.uses__item:last-child {
+  border-bottom: 1px solid var(--grid);
 }
 .uses__item:hover {
-  border-color: var(--violet);
-  background: linear-gradient(90deg, var(--lilac-soft), transparent 70%);
+  padding-left: 0.75rem;
 }
 .uses__item strong {
   font-family: var(--font-display);
@@ -45,9 +47,6 @@
 }
 .uses__item.is-key strong {
   color: var(--violet-ink);
-}
-.uses__item.is-key {
-  border-color: var(--violet);
 }
 
 .cloud {
