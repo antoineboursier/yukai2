@@ -13,6 +13,7 @@ export default function TipsIndex() {
   useEffect(() => {
     if (isTouch() || reduced) return undefined;
     const el = preview.current;
+    const ctx = gsap.context(() => {}, el);
     const xTo = gsap.quickTo(el, 'x', { duration: 0.55, ease: 'power3.out' });
     const yTo = gsap.quickTo(el, 'y', { duration: 0.55, ease: 'power3.out' });
     const rTo = gsap.quickTo(el, 'rotate', { duration: 0.8, ease: 'power3.out' });
@@ -24,7 +25,11 @@ export default function TipsIndex() {
       last = e.clientX;
     };
     window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      gsap.killTweensOf(el);
+      ctx.revert();
+    };
   }, [reduced]);
 
   useGsap(root, (el) => {
@@ -55,9 +60,7 @@ export default function TipsIndex() {
               <a
                 href={`#${t.id}`}
                 className="tips__row"
-                onPointerEnter={() => setHover(i)}
-                onFocus={() => setHover(i)}
-                onBlur={() => setHover(-1)}
+                onPointerEnter={() => !reduced && !isTouch() && setHover(i)}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToId(t.id);

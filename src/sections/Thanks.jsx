@@ -12,9 +12,12 @@ export default function Thanks() {
   const root = useRef();
 
   useGsap(root, (el) => {
-    const split = SplitText.create(el.querySelector('.thanks__word'), { type: 'chars' });
-    gsap.fromTo(
-      split.chars,
+    SplitText.create(el.querySelector('.thanks__word'), {
+      type: 'chars',
+      autoSplit: true,
+      onSplit: (self) =>
+        gsap.fromTo(
+      self.chars,
       { yPercent: 120, rotateX: -80, opacity: 0 },
       {
         yPercent: 0,
@@ -24,7 +27,8 @@ export default function Thanks() {
         ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 25%', scrub: 0.8 },
       }
-    );
+        ),
+    });
     gsap.fromTo(
       '.thanks__tunnel img',
       { rotate: -12, scale: 1.25 },

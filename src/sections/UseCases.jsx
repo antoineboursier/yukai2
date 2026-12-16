@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { gsap, useGsap, splitReveal, isTouch, useReducedMotion } from '../lib/motion';
+import { gsap, useGsap, isTouch, useReducedMotion } from '../lib/motion';
 import { useCases, useCaseLogos } from '../content';
 import './UseCases.css';
 
@@ -17,11 +17,20 @@ function LogoCloud() {
       x: gsap.quickTo(it, 'x', { duration: 0.7, ease: 'elastic.out(1, 0.45)' }),
       y: gsap.quickTo(it, 'y', { duration: 0.7, ease: 'elastic.out(1, 0.45)' }),
     }));
-    const onMove = (e) => {
-      setters.forEach(({ it, x, y }) => {
+    let centers = [];
+    const measure = () => {
+      centers = items.map((it) => {
         const r = it.getBoundingClientRect();
-        const cx = r.left + r.width / 2 - (gsap.getProperty(it, 'x') || 0);
-        const cy = r.top + r.height / 2 - (gsap.getProperty(it, 'y') || 0);
+        return [r.left + r.width / 2 - (gsap.getProperty(it, 'x') || 0), r.top + r.height / 2 - (gsap.getProperty(it, 'y') || 0)];
+      });
+    };
+    let raf = 0;
+    let last = null;
+    const frame = () => {
+      raf = 0;
+      const e = last;
+      setters.forEach(({ x, y }, i) => {
+        const [cx, cy] = centers[i];
         const dx = cx - e.clientX;
         const dy = cy - e.clientY;
         const d = Math.hypot(dx, dy);
@@ -36,12 +45,25 @@ function LogoCloud() {
         }
       });
     };
+    const onMove = (e) => {
+      last = e;
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
     const onLeave = () => setters.forEach(({ x, y }) => (x(0), y(0)));
+    el.addEventListener('pointerenter', measure);
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerleave', onLeave);
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
     return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener('pointerenter', measure);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('scroll', measure);
+      window.removeEventListener('resize', measure);
+      gsap.killTweensOf(items);
+      gsap.set(items, { x: 0, y: 0 });
     };
   }, [reduced]);
 
@@ -62,7 +84,6 @@ export default function UseCases() {
   const root = useRef();
 
   useGsap(root, (el) => {
-    splitReveal(el.querySelector('.uses__title'));
     gsap.from('.uses__item', {
       x: -50,
       opacity: 0,

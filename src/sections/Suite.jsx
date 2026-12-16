@@ -10,8 +10,8 @@ export default function Suite() {
   useGsap(root, (el) => {
     gsap.fromTo(
       '.suite__coil',
-      { rotate: -18, yPercent: 10 },
-      { rotate: 24, yPercent: -12, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.5 } }
+      { rotate: -18, yPercent: 6 },
+      { rotate: 24, yPercent: -4, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.5 } }
     );
     el.querySelectorAll('.suite__row').forEach((row) => {
       ScrollTrigger.create({

@@ -103,7 +103,7 @@ function Rig({ pointer, scrollRef, reduced, lite }) {
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
-    const p = scrollRef.current; // 0 en haut du hero, 1 quand il est sorti de l'écran
+    const p = reduced ? 0 : scrollRef.current; // 0 en haut du hero, 1 quand il est sorti de l'écran
     const k = Math.min(1, dt * 3.5);
     const g = group.current;
     if (!g) return;
@@ -170,10 +170,14 @@ export default function HeroScene({ reduced, onReady }) {
       scrollRef.current = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
     };
     onScroll();
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('touchmove', onTouch, { passive: true });
-    window.addEventListener('deviceorientation', onTilt, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
+    if (!reduced) {
+      window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('touchmove', onTouch, { passive: true });
+      window.addEventListener('deviceorientation', onTilt, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+    } else {
+      pointer.current = { x: 0, y: 0 };
+    }
     const io = new IntersectionObserver(([en]) => setVisible(en.isIntersecting), { threshold: 0 });
     if (wrap.current) io.observe(wrap.current);
     return () => {
@@ -183,7 +187,7 @@ export default function HeroScene({ reduced, onReady }) {
       window.removeEventListener('scroll', onScroll);
       io.disconnect();
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div ref={wrap} className="hero-scene" aria-hidden="true">
@@ -191,7 +195,7 @@ export default function HeroScene({ reduced, onReady }) {
         dpr={[1, lite ? 1.5 : 2]}
         camera={{ position: [0, 0, 5.2], fov: 38 }}
         gl={{ antialias: !lite, alpha: true, powerPreference: 'high-performance' }}
-        frameloop={visible ? 'always' : 'never'}
+        frameloop={reduced ? 'demand' : visible ? 'always' : 'never'}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.05;

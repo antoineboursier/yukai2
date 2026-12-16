@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { gsap, useGsap, splitReveal } from '../lib/motion';
+import { gsap, useGsap } from '../lib/motion';
 import { vocabulary } from '../content';
 import './Vocabulary.css';
 
@@ -7,7 +7,6 @@ export default function Vocabulary() {
   const root = useRef();
 
   useGsap(root, (el) => {
-    splitReveal(el.querySelector('.vocab__title'));
     // L'astérisque tourne au rythme du scroll, comme une hélice
     gsap.fromTo(
       '.vocab__asterisk',

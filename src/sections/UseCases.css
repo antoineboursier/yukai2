@@ -4,15 +4,13 @@
 
 .uses__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4rem);
 }
 
 .uses__title {
   font-size: var(--fs-2xl);
   margin-bottom: clamp(2rem, 4vw, 3rem);
-  max-width: 12ch;
+  max-width: 16ch;
 }
 
 .uses__list {
@@ -20,20 +18,23 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
 }
 .uses__item {
   display: grid;
   gap: 0.2rem;
-  padding: 1.1rem 0;
-  border-top: 1px solid var(--grid);
-  transition: padding var(--dur) var(--ease-out);
-}
-.uses__item:last-child {
-  border-bottom: 1px solid var(--grid);
+  align-content: start;
+  gap: 0.5rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--ink);
+  transition: border-color var(--dur) var(--ease-out);
 }
 .uses__item:hover {
-  padding-left: 0.75rem;
+  border-color: var(--violet);
+}
+.uses__item.is-key {
+  border-color: var(--violet);
 }
 .uses__item strong {
   font-family: var(--font-display);
@@ -51,12 +52,12 @@
 
 .cloud {
   position: relative;
-  padding: 2rem;
+  padding-block: 2rem 3rem;
 }
 .cloud__list {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: clamp(0.8rem, 2vw, 1.6rem);
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(0.6rem, 1.4vw, 1.25rem);
 }
 .cloud__cell {
   display: grid;
@@ -78,9 +79,16 @@
   will-change: transform;
 }
 
+@media (max-width: 1100px) {
+  .uses__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+}
 @media (max-width: 860px) {
-  .uses__grid {
+  .uses__list {
     grid-template-columns: 1fr;
+    row-gap: 1.25rem;
   }
   .cloud {
     padding: 0 0 2rem;

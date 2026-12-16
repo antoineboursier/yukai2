@@ -14,12 +14,9 @@
 .skills__intro {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1rem, 3vw, 3rem);
   align-items: center;
-}
-.skills__column {
-  width: clamp(110px, 14vw, 230px);
 }
 .skills__intro-copy {
   display: grid;
@@ -150,11 +147,4 @@
   .skills__intro {
     grid-template-columns: 1fr;
   }
-  .skills__column {
-    position: absolute;
-    right: -10%;
-    top: -2rem;
-    width: 90px;
-    opacity: 0.9;
   }
-}

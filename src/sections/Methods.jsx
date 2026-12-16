@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { gsap, useGsap, splitReveal, isTouch, useReducedMotion } from '../lib/motion';
+import { gsap, useGsap, isTouch, useReducedMotion } from '../lib/motion';
 import { methods } from '../content';
 import './Methods.css';
 
@@ -31,10 +31,11 @@ function TiltCard({ m, reduced }) {
     <article ref={card} className={`method method--${m.id}`} onPointerMove={onMove} onPointerLeave={onLeave}>
       <div className="method__inner">
         <header className="method__head">
-          <img className="method__icon" src={m.icon} alt="" width="160" height="160" loading="lazy" />
-          <p className="method__kicker">{m.kicker}</p>
-          {m.title !== m.kicker && <h3 className="method__title">{m.title}</h3>}
-          {m.title === m.kicker && <h3 className="sr-only">{m.title}</h3>}
+          <p className="method__legend">
+            <img className="method__icon" src={m.icon} alt="" width="160" height="160" loading="lazy" />
+            {m.title !== m.kicker && <span>{m.kicker}</span>}
+          </p>
+          <h3 className="method__title">{m.title}</h3>
         </header>
         <div className={`method__shots method__shots--${m.shots.length}`}>
           {m.shots.map((s, i) => (
@@ -53,7 +54,6 @@ export default function Methods() {
   const reduced = useReducedMotion();
 
   useGsap(root, (el) => {
-    splitReveal(el.querySelector('.methods__title'));
     gsap.from('.methods__models img', {
       scale: 0,
       rotate: -90,

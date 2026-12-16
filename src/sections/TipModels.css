@@ -1,5 +1,6 @@
 .models {
-  background: #0d0f14;
+  background: var(--night);
+  padding-top: clamp(2rem, 5vw, 4rem);
   color: var(--paper);
   overflow: hidden;
 }

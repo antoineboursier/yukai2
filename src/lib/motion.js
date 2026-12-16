@@ -42,6 +42,7 @@ export function useSmoothScroll(reduced) {
     gsap.ticker.lagSmoothing(0);
     return () => {
       gsap.ticker.remove(tick);
+      gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();
       lenis = null;
     };
@@ -74,16 +75,22 @@ export function useGsap(ref, fn, deps = [], { skipWhenReduced = true } = {}) {
 
 /** Révélation de titre découpé en lignes puis en caractères. */
 export function splitReveal(el, { trigger = el, start = 'top 82%', stagger = 0.018, y = '110%', delay = 0 } = {}) {
-  const split = SplitText.create(el, { type: 'lines,chars', mask: 'lines', linesClass: 'split-line' });
-  return gsap.from(split.chars, {
-    yPercent: parseFloat(y),
-    rotate: 6,
-    opacity: 0,
-    duration: 1,
-    ease: 'expo.out',
-    stagger,
-    delay,
-    scrollTrigger: trigger ? { trigger, start, once: true } : undefined,
+  return SplitText.create(el, {
+    type: 'lines,chars',
+    mask: 'lines',
+    linesClass: 'split-line',
+    autoSplit: true,
+    onSplit: (self) =>
+      gsap.from(self.chars, {
+        yPercent: parseFloat(y),
+        rotate: 6,
+        opacity: 0,
+        duration: 1,
+        ease: 'expo.out',
+        stagger,
+        delay,
+        scrollTrigger: trigger ? { trigger, start, once: true } : undefined,
+      }),
   });
 }
 

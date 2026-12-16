@@ -162,18 +162,10 @@ export const uxSteps = [
 ];
 
 export const pipeline = [
-  { n: 1, kicker: 'Poste local', name: 'VS Code · Claude', sub: 'Code local, terminal', logo: '/img/logo-vscode.webp' },
-  { n: 2, kicker: 'GitHub', name: 'GitHub', sub: 'Dépôt distant, code + docs', logo: '/img/logo-github.webp' },
-  { n: 3, kicker: 'Vercel', name: 'Vercel', sub: 'Déploiement, React, Next.js', logo: '/img/logo-vercel.webp' },
-  { n: 4, kicker: 'Base de données', name: 'Supabase', sub: 'Données, authentification', logo: '/img/logo-supabase.webp' },
+  { n: 1, kicker: 'Poste local', name: 'VS Code · Claude', sub: 'Code local, terminal', logo: '/img/logo-vscode.webp', link: 'git push' },
+  { n: 2, name: 'GitHub', sub: 'Dépôt distant, code + docs', logo: '/img/logo-github.webp', link: 'build auto' },
+  { n: 3, name: 'Vercel', sub: 'Déploiement, React, Next.js', logo: '/img/logo-vercel.webp', link: 'requêtes' },
+  { n: 4, kicker: 'Base de données', name: 'Supabase', sub: 'Données, authentification', logo: '/img/logo-supabase.webp', link: 'échanges' },
   { n: 5, kicker: 'Emails', name: 'Resend', sub: 'Envoi d’emails', logo: '/img/logo-resend.webp' },
   { n: 6, kicker: 'Mesure & SEO', name: 'GA4 · GSC · GBP · Bing', sub: 'Trafic, indexation', logo: '/img/logo-analytics.webp' },
-];
-
-export const flow = [
-  { stage: 'Dev', name: 'VS Code, Claude', link: 'git push' },
-  { stage: 'Dépôt', name: 'GitHub', link: 'build auto' },
-  { stage: 'Déploiement', name: 'Vercel', link: 'requêtes' },
-  { stage: 'Données', name: 'Supabase', link: 'échanges' },
-  { stage: 'Services', name: 'Resend, GA4, GSC' },
 ];

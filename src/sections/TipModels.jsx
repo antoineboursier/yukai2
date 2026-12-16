@@ -9,11 +9,11 @@ export default function TipModels() {
 
   useGsap(root, (el) => {
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: el, start: 'top 75%', end: 'center center', scrub: 0.7 },
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: 0.7 },
     });
-    tl.fromTo('.models__frame', { clipPath: 'inset(22% 30% 22% 30% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none' }, 0)
+    tl.fromTo('.models__frame', { clipPath: 'inset(8% 14% 8% 14% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none' }, 0)
       .fromTo('.models__frame img', { scale: 1.35 }, { scale: 1, ease: 'none' }, 0)
-      .fromTo('.models__title', { letterSpacing: '0.12em', opacity: 0.2 }, { letterSpacing: '-0.04em', opacity: 1, ease: 'none' }, 0);
+      .fromTo('.models__title', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none' }, 0);
     gsap.fromTo(
       '.models__menu',
       { yPercent: 40 },

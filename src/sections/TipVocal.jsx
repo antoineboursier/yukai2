@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { gsap, useGsap, splitReveal } from '../lib/motion';
+import { gsap, useGsap } from '../lib/motion';
 import TipsBadge from '../components/TipsBadge.jsx';
 import './TipVocal.css';
 
@@ -10,7 +10,6 @@ export default function TipVocal() {
   const root = useRef();
 
   useGsap(root, (el) => {
-    splitReveal(el.querySelector('.vocal__title'));
     gsap.from('.vocal__node', {
       scale: 0.6,
       opacity: 0,

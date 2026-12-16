@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { gsap, useGsap, splitReveal } from '../lib/motion';
+import { gsap, useGsap } from '../lib/motion';
 import TipsBadge from '../components/TipsBadge.jsx';
 import { uxSteps } from '../content';
 import './TipMethod.css';
@@ -9,7 +9,6 @@ export default function TipMethod() {
   const root = useRef();
 
   useGsap(root, (el) => {
-    splitReveal(el.querySelector('.method-ux__title'));
     gsap.fromTo(
       '.method-ux__fill',
       { scaleY: 0 },

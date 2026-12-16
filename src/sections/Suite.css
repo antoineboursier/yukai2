@@ -15,11 +15,12 @@
   min-height: 76vh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
+  padding-top: 18vh;
 }
 .suite__coil {
   position: absolute;
-  top: -4%;
+  top: 8%;
   left: -12%;
   width: 78%;
   max-width: 420px;
@@ -41,7 +42,7 @@
 .suite__list {
   display: grid;
   gap: 0.9rem;
-  padding-block: 18vh;
+  padding-block: 10vh 6vh;
 }
 .suite__row {
   display: grid;
@@ -92,7 +93,7 @@
   color: var(--paper);
   scale: 1.03;
 }
-.suite__row.is-lit .suite__row.is-lit .suite__text {
+.suite__row.is-lit .suite__text {
   color: var(--on-night-muted);
 }
 .suite__row.is-lit .suite__logo {

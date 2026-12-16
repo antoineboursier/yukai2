@@ -25,10 +25,15 @@ export default function Hero() {
   // Révélation de texte découpé au chargement (moment waou n°2)
   useGsap(root, (el) => {
     const title = el.querySelector('.hero__title');
-    const split = SplitText.create(title, { type: 'lines,chars', mask: 'lines', linesClass: 'split-line' });
+    SplitText.create(title, {
+      type: 'lines,chars',
+      mask: 'lines',
+      linesClass: 'split-line',
+      autoSplit: true,
+      onSplit: (self) => gsap.from(self.chars, { yPercent: 115, rotate: 8, duration: 1.3, stagger: 0.025, ease: 'expo.out', delay: 0.15 }),
+    });
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from(split.chars, { yPercent: 115, rotate: 8, duration: 1.3, stagger: 0.025 }, 0.15)
-      .from('.hero__by', { y: 24, opacity: 0, duration: 1 }, 0.7)
+    tl.from('.hero__by', { y: 24, opacity: 0, duration: 1 }, 0.7)
       .from('.hero__meta > *', { y: 16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.9);
 
     // Parallax multi-couches au scroll
@@ -39,7 +44,7 @@ export default function Hero() {
   });
 
   return (
-    <section id="top" className="hero is-night" aria-labelledby="hero-title">
+    <section ref={root} id="top" className="hero is-night" aria-labelledby="hero-title">
       <div className="hero__tunnel" aria-hidden="true">
         <img src="/img/tunnel.webp" alt="" width="1000" height="1333" fetchPriority="high" />
       </div>
@@ -58,7 +63,7 @@ export default function Hero() {
         </div>
       )}
 
-      <div ref={root} className="hero__inner wrap">
+      <div className="hero__inner wrap">
         <img className="hero__shapes" src="/img/shapes.webp" alt="" width="360" height="360" aria-hidden="true" />
         <div className="hero__copy">
           <h1 id="hero-title" className="hero__title">

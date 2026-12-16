@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { gsap, useGsap, splitReveal } from '../lib/motion';
+import { gsap, useGsap } from '../lib/motion';
 import TipsBadge from '../components/TipsBadge.jsx';
 import './TipContext.css';
 
@@ -20,7 +20,6 @@ export default function TipContext() {
   const root = useRef();
 
   useGsap(root, (el) => {
-    splitReveal(el.querySelector('.ctx__title'));
     gsap.from('.ctx__lead, .ctx__accent, .ctx__point', {
       y: 30,
       opacity: 0,
@@ -45,16 +44,10 @@ export default function TipContext() {
       ease: 'expo.out',
       scrollTrigger: { trigger: '.ctx__board', start: 'top 80%', once: true },
     });
-    gsap.fromTo(
-      '.ctx__column',
-      { yPercent: 15 },
-      { yPercent: -25, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }
-    );
   });
 
   return (
     <section id="tip-contexte" ref={root} className="ctx section" aria-labelledby="ctx-title">
-      <img className="ctx__column" src="/img/column-white.webp" alt="" width="700" height="875" loading="lazy" aria-hidden="true" />
       <div className="wrap">
         <div className="ctx__copy">
           <TipsBadge n="02" />

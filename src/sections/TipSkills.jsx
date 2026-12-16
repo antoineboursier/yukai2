@@ -52,7 +52,6 @@ export default function TipSkills() {
     <section id="tip-skills" ref={root} className="skills" aria-labelledby="skills-title">
       <div className="skills__track">
         <div className="skills__intro">
-          <img className="skills__column" src="/img/column-lilac.webp" alt="" width="700" height="875" loading="lazy" aria-hidden="true" />
           <div className="skills__intro-copy">
             <TipsBadge n="03" />
             <h2 id="skills-title" className="skills__title">
