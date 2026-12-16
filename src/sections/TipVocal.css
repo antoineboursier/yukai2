@@ -1,0 +1,231 @@
+.vocal {
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.vocal__head {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+.vocal__title {
+  font-size: var(--fs-2xl);
+  max-width: 13ch;
+}
+.vocal__sub {
+  font-size: var(--fs-lg);
+  color: var(--violet-ink);
+}
+
+.vocal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.vocal__step-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+.vocal__tag {
+  color: var(--violet-ink);
+}
+
+.vocal__loop {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.vocal__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.vocal__ring {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 10;
+  stroke-linecap: round;
+}
+.vocal__orbit {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 26 916;
+  transform-origin: 200px 200px;
+  animation: vocal-orbit 5.5s linear infinite;
+}
+@keyframes vocal-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vocal__node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  translate: -50% -50%;
+}
+.vocal__node--look {
+  left: 50%;
+  top: 12.5%;
+}
+.vocal__node--claude {
+  left: 87.5%;
+  top: 50%;
+}
+.vocal__node--ide {
+  left: 50%;
+  top: 87.5%;
+}
+.vocal__node--talk {
+  left: 12.5%;
+  top: 50%;
+}
+
+.vocal__screen {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1.5px solid var(--grid);
+  box-shadow: 0 16px 30px -20px rgba(24, 28, 35, 0.4);
+  font-size: var(--fs-xs);
+  color: var(--grey);
+  white-space: nowrap;
+}
+.vocal__dots {
+  width: 26px;
+  height: 6px;
+  background: radial-gradient(circle, var(--grey-light) 2.5px, transparent 3px) 0 0 / 9px 6px repeat-x;
+}
+.vocal__screen--ide img {
+  width: 20px;
+  height: 20px;
+}
+
+.vocal__who {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  font-size: var(--fs-sm);
+  line-height: 1.25;
+  max-width: 9rem;
+}
+.vocal__who img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.vocal__claude {
+  width: 58px;
+  height: 58px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 8px rgba(203, 121, 247, 0.18);
+  animation: vocal-spin 12s linear infinite;
+}
+@keyframes vocal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vocal__model {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border: 1.5px solid var(--violet);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--violet-ink);
+  background: var(--white);
+}
+.vocal__model--big {
+  font-size: var(--fs-md);
+}
+
+.vocal__card {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-l);
+  background: var(--white);
+  box-shadow: 0 30px 60px -45px rgba(24, 28, 35, 0.5);
+}
+.vocal__card ul {
+  display: grid;
+  gap: 0.9rem;
+}
+.vocal__check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-lg);
+}
+.vocal__check svg {
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  flex-shrink: 0;
+}
+.vocal__check.is-accent {
+  color: var(--violet-ink);
+  font-weight: 600;
+}
+.vocal__check.is-accent svg {
+  background: var(--violet);
+}
+
+@media (max-width: 860px) {
+  .vocal__grid {
+    grid-template-columns: 1fr;
+  }
+  .vocal__who {
+    font-size: var(--fs-xs);
+    max-width: 6.5rem;
+  }
+  .vocal__who img {
+    width: 34px;
+    height: 34px;
+  }
+  .vocal__claude {
+    width: 46px;
+    height: 46px;
+  }
+  .vocal__node--talk {
+    left: 11%;
+  }
+  .vocal__node--claude {
+    left: 89%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vocal__orbit {
+    display: none;
+  }
+}

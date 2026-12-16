@@ -1,0 +1,149 @@
+.ctx {
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.ctx__column {
+  position: absolute;
+  left: -4%;
+  top: 4%;
+  width: clamp(140px, 17vw, 280px);
+  pointer-events: none;
+}
+
+.ctx__copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  max-width: 820px;
+  margin-left: clamp(0px, 16vw, 260px);
+}
+.ctx__title {
+  font-size: var(--fs-2xl);
+}
+.ctx__lead {
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  max-width: 50ch;
+}
+.ctx__accent {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--violet-ink);
+  max-width: 28ch;
+}
+.ctx__points {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  max-width: 64ch;
+}
+.ctx__point {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--ink);
+}
+.ctx__point::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.ctx__board {
+  position: relative;
+  margin: clamp(3rem, 7vw, 6rem) 0 0;
+  aspect-ratio: 1000 / 600;
+}
+.ctx__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ctx__lines path {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3 7;
+  vector-effect: non-scaling-stroke;
+}
+.ctx__tree {
+  position: absolute;
+  background: var(--white);
+  border-radius: var(--radius-m);
+  border: 1.5px solid var(--lilac-mist);
+  box-shadow: 0 20px 50px -30px rgba(24, 28, 35, 0.35);
+  object-fit: cover;
+  object-position: top left;
+}
+.ctx__tree--a {
+  left: 0;
+  top: 4%;
+  width: 30%;
+  height: 58%;
+  object-fit: cover;
+}
+.ctx__tree--b {
+  left: 40%;
+  top: 0;
+  width: 26%;
+  height: 54%;
+  border-color: #ffcf8a;
+}
+.ctx__tree--c {
+  left: 74%;
+  top: 6%;
+  width: 26%;
+  height: 40%;
+  border-color: var(--lilac);
+}
+.ctx__tree--d {
+  left: 22%;
+  top: 62%;
+  width: 60%;
+  height: 38%;
+  object-fit: contain;
+  border-color: #e47bdc;
+}
+
+@media (max-width: 860px) {
+  .ctx__copy {
+    margin-left: 0;
+    padding-top: 6rem;
+  }
+  .ctx__column {
+    left: auto;
+    right: -6%;
+    top: 1rem;
+    width: 110px;
+  }
+  .ctx__board {
+    aspect-ratio: auto;
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ctx__lines {
+    display: none;
+  }
+  .ctx__tree {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .ctx__tree--d {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+}

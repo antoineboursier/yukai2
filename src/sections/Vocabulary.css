@@ -1,0 +1,90 @@
+.vocab {
+  background: var(--paper);
+  overflow: clip;
+}
+
+.vocab__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.vocab__sticky {
+  position: sticky;
+  top: 18vh;
+}
+
+.vocab__asterisk {
+  width: min(100%, 440px);
+  margin-left: -8%;
+  will-change: transform;
+}
+
+.vocab__title {
+  font-size: var(--fs-2xl);
+  margin-top: -0.2em;
+}
+
+.vocab__list {
+  margin: 0;
+  padding-top: 4vh;
+}
+
+.vocab__item {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(2rem, 4vw, 3.25rem) 0;
+  border-top: 1.5px solid var(--ink);
+}
+.vocab__item:last-child {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.vocab__term {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-3xl);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  transition: color var(--dur) var(--ease-out), font-stretch var(--dur) var(--ease-out);
+  font-stretch: 100%;
+}
+.vocab__item:hover .vocab__term {
+  color: var(--violet);
+  font-stretch: 78%;
+}
+
+.vocab__def {
+  margin: 0;
+  max-width: 46ch;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.vocab__note {
+  font-style: italic;
+  color: var(--violet-ink);
+}
+
+@media (max-width: 860px) {
+  .vocab__grid {
+    grid-template-columns: 1fr;
+  }
+  .vocab__sticky {
+    position: relative;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .vocab__asterisk {
+    width: 120px;
+    margin: 0;
+  }
+  .vocab__title {
+    margin: 0;
+  }
+  .vocab__def {
+    font-size: var(--fs-md);
+  }
+}

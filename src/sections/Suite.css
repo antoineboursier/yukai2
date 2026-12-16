@@ -1,0 +1,128 @@
+.suite {
+  background: var(--lilac-soft);
+  overflow: clip;
+}
+
+.suite__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.suite__sticky {
+  position: sticky;
+  top: 12vh;
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.suite__coil {
+  position: absolute;
+  top: -4%;
+  left: -12%;
+  width: 78%;
+  max-width: 420px;
+  pointer-events: none;
+  filter: drop-shadow(0 40px 40px rgba(138, 53, 194, 0.18));
+}
+.suite__title {
+  position: relative;
+  font-size: var(--fs-2xl);
+  line-height: 0.98;
+}
+.suite__title .split-line {
+  display: block;
+}
+.suite__title .w {
+  display: inline-block;
+}
+
+.suite__list {
+  display: grid;
+  gap: 0.9rem;
+  padding-block: 18vh;
+}
+.suite__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'logo name'
+    'logo text';
+  column-gap: 1.25rem;
+  row-gap: 0.1rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-m);
+  background: var(--white);
+  box-shadow: 0 1px 0 rgba(24, 28, 35, 0.06);
+  transform-origin: left center;
+  transition: background 450ms var(--ease-out), color 450ms var(--ease-out), scale 450ms var(--ease-out);
+}
+.suite__logo {
+  grid-area: logo;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--paper);
+  transition: background 450ms;
+}
+.suite__logo img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.suite__name {
+  grid-area: name;
+  font-size: var(--fs-xl);
+  align-self: end;
+}
+.suite__text {
+  grid-area: text;
+  color: var(--grey);
+  font-size: var(--fs-sm);
+  align-self: start;
+  transition: color 450ms;
+}
+
+.suite__row.is-lit {
+  background: var(--ink);
+  color: var(--paper);
+  scale: 1.03;
+}
+.suite__row.is-lit .suite__row.is-lit .suite__text {
+  color: var(--on-night-muted);
+}
+.suite__row.is-lit .suite__logo {
+  background: var(--white);
+}
+
+@media (max-width: 860px) {
+  .suite__grid {
+    grid-template-columns: 1fr;
+  }
+  .suite__sticky {
+    position: relative;
+    top: 0;
+    min-height: 0;
+    padding-top: 9rem;
+  }
+  .suite__coil {
+    width: 42%;
+    left: auto;
+    right: -4%;
+    top: -2rem;
+  }
+  .suite__list {
+    padding-block: 0;
+  }
+  .suite__row {
+    padding: 1rem;
+    column-gap: 0.9rem;
+  }
+  .suite__row.is-lit {
+    scale: 1;
+  }
+}

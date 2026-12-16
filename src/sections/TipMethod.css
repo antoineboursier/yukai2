@@ -1,0 +1,141 @@
+.method-ux {
+  background: var(--lilac-soft);
+  overflow: clip;
+}
+
+.method-ux__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.method-ux__sticky {
+  position: sticky;
+  top: 16vh;
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+.method-ux__title {
+  font-size: var(--fs-2xl);
+  max-width: 11ch;
+}
+
+/* Demi-cercles lilas de la slide 18 */
+.method-ux__halves {
+  display: flex;
+  margin-top: 1.5rem;
+}
+.method-ux__halves span {
+  width: clamp(60px, 7vw, 110px);
+  aspect-ratio: 1 / 2;
+  border-radius: 999px 0 0 999px;
+  background: var(--lilac);
+  opacity: 0.35;
+  transform: scaleX(-1);
+}
+.method-ux__halves span:nth-child(even) {
+  border-radius: 0 999px 999px 0;
+  transform: none;
+  opacity: 0.55;
+}
+
+.method-ux__timeline {
+  position: relative;
+  padding-left: 3rem;
+}
+.method-ux__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: clamp(3rem, 7vw, 5.5rem);
+}
+.method-ux__rail {
+  position: absolute;
+  left: 9px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--lilac-mist);
+  overflow: hidden;
+}
+.method-ux__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--violet);
+  transform-origin: top;
+}
+.method-ux__step {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+}
+.method-ux__dot {
+  position: absolute;
+  left: calc(-3rem + 1px);
+  top: 0.15rem;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--lilac-soft);
+  border: 3px solid var(--lilac-mist);
+  transition: background var(--dur), border-color var(--dur), scale var(--dur) var(--ease-out);
+}
+.method-ux__step.is-reached .method-ux__dot {
+  background: var(--violet);
+  border-color: var(--violet);
+  scale: 1.15;
+}
+.method-ux__n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--grey);
+}
+.method-ux__step h3 {
+  position: relative;
+  justify-self: start;
+  font-size: var(--fs-xl);
+  color: var(--violet-ink);
+}
+.method-ux__text {
+  color: var(--grey);
+  max-width: 48ch;
+}
+.method-ux__strong {
+  font-weight: 600;
+  max-width: 48ch;
+}
+.method-ux__step--struck s {
+  text-decoration: none;
+}
+.method-ux__strike {
+  position: absolute;
+  left: -0.1em;
+  right: -0.1em;
+  top: 52%;
+  height: 3px;
+  background: var(--violet-ink);
+  transform-origin: left;
+}
+
+@media (max-width: 860px) {
+  .method-ux__grid {
+    grid-template-columns: 1fr;
+  }
+  .method-ux__sticky {
+    position: relative;
+    top: 0;
+  }
+  .method-ux__halves {
+    display: none;
+  }
+  .method-ux__timeline {
+    padding-left: 2.5rem;
+  }
+  .method-ux__dot {
+    left: calc(-2.5rem + 1px);
+  }
+}

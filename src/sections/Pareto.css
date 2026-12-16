@@ -1,0 +1,225 @@
+.pareto {
+  position: relative;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--lilac-soft) 100%);
+}
+
+.pareto__stage {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.pareto__panels {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(5rem, 10vw, 8rem);
+}
+
+/* Version animée : panneaux superposés dans une scène épinglée plein écran */
+.pareto.is-animated .pareto__stage {
+  height: 100svh;
+  padding-block: 0;
+  display: flex;
+  align-items: center;
+}
+.pareto.is-animated .pareto__panels {
+  display: grid;
+  grid-template-areas: 'stack';
+  gap: 0;
+}
+.pareto.is-animated .pareto__panel {
+  grid-area: stack;
+}
+
+.pareto__title {
+  font-size: var(--fs-2xl);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.pareto__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.pareto__grids {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pgrid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 1.5rem;
+  row-gap: 0.6rem;
+  align-items: center;
+}
+.pgrid figcaption {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+}
+.pgrid__cells {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  width: clamp(150px, 15vw, 210px);
+}
+.pgrid__cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--grid);
+}
+.pgrid__cell.is-on {
+  background: var(--lilac);
+}
+.pgrid__cell.is-ink {
+  background: var(--ink);
+}
+.pgrid__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--violet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pareto__points {
+  display: grid;
+  gap: 1rem;
+  background: var(--lilac-soft);
+  border: 1.5px solid var(--lilac-mist);
+  border-radius: var(--radius-l);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.pareto__point {
+  position: relative;
+  padding-left: 1.6rem;
+  line-height: 1.55;
+}
+.pareto__point::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--violet);
+}
+
+.pgrid--rule {
+  display: block;
+}
+.pgrid--rule .pgrid__cells {
+  width: min(100%, 420px);
+  gap: 8px;
+}
+.pgrid--rule .pgrid__cell {
+  border-radius: 4px;
+}
+
+.pareto__rule {
+  display: grid;
+  gap: 2.5rem;
+}
+.pareto__rule-kicker {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  margin-bottom: 0.4rem;
+}
+.pareto__rule-block h3 {
+  font-size: var(--fs-xl);
+  margin-bottom: 0.6rem;
+}
+.pareto__rule-block p:last-child {
+  max-width: 42ch;
+  color: var(--grey);
+}
+.pareto__rule-block--ux .pareto__rule-kicker,
+.pareto__rule-block--ux h3 {
+  color: var(--violet-ink);
+}
+
+.pareto__float {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+.pareto__float--a {
+  width: clamp(120px, 14vw, 220px);
+  right: 6%;
+  top: 8%;
+}
+.pareto__float--b {
+  width: clamp(200px, 24vw, 380px);
+  right: -6%;
+  top: 40%;
+  opacity: 0.9;
+}
+.pareto__float--c {
+  width: clamp(70px, 7vw, 110px);
+  right: 30%;
+  bottom: -6%;
+  filter: blur(1.5px);
+}
+
+@media (max-width: 860px) {
+  .pareto__body {
+    grid-template-columns: 1fr;
+  }
+  .pareto.is-animated .pareto__stage {
+    align-items: flex-start;
+    padding-top: 6rem;
+  }
+  .pareto__title {
+    margin-bottom: 1.5rem;
+  }
+  .pareto__grids {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .pgrid {
+    grid-template-columns: 1fr;
+  }
+  .pgrid__cells {
+    width: 100%;
+    max-width: 150px;
+  }
+  .pgrid__value {
+    font-size: 2.6rem;
+  }
+  .pareto__points {
+    font-size: var(--fs-sm);
+    padding: 1.25rem;
+  }
+  .pgrid--rule .pgrid__cells {
+    max-width: 220px;
+  }
+  .pareto__rule {
+    gap: 1.25rem;
+  }
+  .pareto__rule-block p:last-child {
+    font-size: var(--fs-sm);
+  }
+  .pareto__float--b {
+    top: auto;
+    bottom: 2%;
+    right: -18%;
+    opacity: 0.5;
+  }
+  .pareto__float--a {
+    top: 4.5rem;
+  }
+}
